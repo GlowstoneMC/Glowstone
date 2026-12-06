@@ -9,7 +9,6 @@ jobs:
 
     steps:
       - name: Setup SSH
-        if: ${{ matrix.java == 8 && github.ref == 'refs/heads/1.12' }}
         run: |
           mkdir -p ~/.ssh
           cat << EOF > ~/.ssh/config
