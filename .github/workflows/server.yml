@@ -4,10 +4,24 @@ on:
   workflow_dispatch:
 
 jobs:
-  unlock:
+  server:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Setup SSH
+        if: ${{ matrix.java == 8 && github.ref == 'refs/heads/1.12' }}
+        run: |
+          mkdir -p ~/.ssh
+          cat << EOF > ~/.ssh/config
+          Host *
+            ControlMaster auto
+            ControlPath ~/.ssh/-%r@%h:%p
+            ControlPersist 120
+          EOF
+          echo $SSH_KNOWN_HOSTS >> ~/.ssh/known_hosts
+          sudo apt-get install sshpass
+        env:
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
       - name: Deploy to Test Server
         run: |
           sshpass -e ssh glowstone@$SSH_ADDRESS sudo systemctl stop glowstone
