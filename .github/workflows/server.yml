@@ -1,0 +1,16 @@
+name: Deploy to Test Server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  unlock:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Test Server
+        run: |
+          sshpass -e ssh glowstone@$SSH_ADDRESS sudo systemctl stop glowstone
+        env:
+          SSH_ADDRESS: ${{ secrets.SSH_ADDRESS }}
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
